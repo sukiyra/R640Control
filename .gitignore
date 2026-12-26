@@ -1,0 +1,16 @@
+# Keep configuration, logs, installer binaries and build output out of the web repository.
+*.exe
+*.zip
+*.log
+*.csv
+*.json
+*.jsonl
+*.tmp
+*.pdb
+*.user
+verify/
+src/
+tests/
+dist/
+bin/
+obj/
