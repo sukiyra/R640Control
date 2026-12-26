@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08151f">
+  <meta name="description" content="用 R640 Control 在 Windows 上监测 Dell PowerEdge 的风扇转速、温度与整机功耗，管理多台 iDRAC 设备，一键打开虚拟控制台。">
+  <title>R640 Control · Dell PowerEdge 风扇与功耗管理</title>
+  <link rel="canonical" href="https://sukiyra.github.io/R640Control/">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="R640 Control · 看清功耗，调好风扇">
+  <meta property="og:description" content="一款面向 Dell PowerEdge 与 iDRAC 的 Windows 桌面工具。">
+  <meta property="og:url" content="https://sukiyra.github.io/R640Control/">
+  <meta property="og:image" content="https://sukiyra.github.io/R640Control/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image:alt" content="R640 Control · 风扇转速、功耗与温度监测">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <svg aria-hidden="true" width="0" height="0" class="library" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 3.9 10 2.6V11H1zM11.5 2.4 23 0.8V11H11.5zM1 12.5H10v8.7L1 20zm10.5 0H23v10.7l-11.5-1.7z"/></symbol>
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2.15c-3.2.7-3.88-1.35-3.88-1.35-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.73.8 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.14c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6H18V17"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4V20M5 13 12 20 19 13"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3V16 M6 10 12 16 18 10 M4 16V20H20V16"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4 19 12 6 20Z"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M2 12H6L10 3 14 21 18 12H22"/></symbol>
+<symbol id="i-fan" viewBox="0 0 24 24"><path d="M11,9 C7,-1 19,-1 18,4 C18,7 15,8 14,10 M15,11 C25,7 25,19 20,18 C17,18 16,15 14,14 M13,15 C17,25 5,25 6,20 C6,17 9,16 10,14 M9,13 C-1,17 -1,5 4,6 C7,6 8,9 10,10 M9.5,12 A2.5,2.5 0 1 1 14.5,12 A2.5,2.5 0 1 1 9.5,12Z"/></symbol>
+<symbol id="i-rack" viewBox="0 0 24 24"><path d="M3 3H21V10H3ZM3 14H21V21H3ZM6 6.5H7 M6 17.5H7 M15 6.5H18 M15 17.5H18"/></symbol>
+<symbol id="i-screen" viewBox="0 0 24 24"><path d="M2 3H22V17H2ZM8 21H16M12 17V21M6 7L9 10 6 13M12 13H16"/></symbol>
+<symbol id="i-zoom" viewBox="0 0 24 24"><path d="M4 10V4H10M14 4H20V10M20 14V20H14M10 20H4V14"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+<symbol id="i-power" viewBox="0 0 24 24"><path d="M13 2 4 14H11L10 22 20 9H13Z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8H20V21H8Z M4 16V3H16"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12 10 18 21 6"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 12 12 5 19 12 M12 5V20"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6H21M3 12H21M3 18H21"/></symbol>
+</defs></svg>
+  <header class="mast">
+    <nav class="wrap nav" aria-label="主导航">
+      <a class="brand" href="#top" aria-label="R640 Control 首页"><img src="assets/mark.svg" width="39" height="39" alt=""><span>R640 <b>Control</b></span></a>
+      <div class="nav-items" id="nav-items">
+        <a href="#preview">界面预览</a>
+        <a href="#install">安装指南</a>
+        <a href="#faq">常见问题</a>
+      </div>
+      <a class="github" href="https://github.com/sukiyra/R640Control"><svg class="icon " aria-hidden="true"><use href="#i-github"/></svg>GitHub<svg class="icon tail" aria-hidden="true"><use href="#i-external"/></svg></a>
+      <button class="menu" type="button" aria-label="导航菜单" aria-expanded="false" aria-controls="nav-items"><svg class="icon " aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button>
+    </nav>
+  </header>
+  <main id="main">
+    <div class="night">
+      <section class="hero wrap" aria-labelledby="headline">
+        <div class="intro">
+          <div class="kicker">Dell PowerEdge <span></span> iDRAC 9</div>
+          <h1 id="headline">看清功耗，<br><em>调好风扇。</em></h1>
+          <p>用 R640 Control 在 Windows 上监测整机功耗、转速和温度，比较散热策略调整前后的变化。</p>
+          <div class="actions"><a class="btn primary" href="https://github.com/sukiyra/R640Control/releases/download/v3.1.0/R640Control-3.1.0-Setup-x64.exe" download><svg class="icon " aria-hidden="true"><use href="#i-windows"/></svg>下载 Windows 版<svg class="icon tail" aria-hidden="true"><use href="#i-download"/></svg></a><a class="more" href="#preview">查看界面<svg class="icon " aria-hidden="true"><use href="#i-down"/></svg></a></div>
+          <div class="meta"><a href="https://github.com/sukiyra/R640Control/releases/tag/v3.1.0">v3.1.0</a><span>Windows 10 / 11 x64</span><span>3.55 MiB</span></div>
+        </div>
+        <figure class="visual">
+          <svg class="instrument" viewBox="0 0 680 555" role="img" aria-labelledby="fan-title fan-desc">
+<title id="fan-title">服务器风扇示意图</title>
+<desc id="fan-desc">模拟设备的风扇均速为每分钟 6,420 转，整机功耗 173 瓦，进风温度 23 摄氏度。</desc>
+<defs>
+  <linearGradient id="case" x1=".12" y1="0" x2=".7" y2="1">
+    <stop stop-color="#577482"/><stop offset=".11" stop-color="#2e4655"/>
+    <stop offset=".3" stop-color="#172f3d"/><stop offset=".7" stop-color="#0e1b27"/><stop offset="1" stop-color="#263a45"/>
+  </linearGradient>
+  <linearGradient id="lip" x2=".8" y2="1">
+    <stop stop-color="#86acb3"/><stop offset=".16" stop-color="#2e424a"/><stop offset=".46" stop-color="#0d1924"/>
+    <stop offset=".72" stop-color="#324c56"/><stop offset="1" stop-color="#486371"/>
+  </linearGradient>
+  <linearGradient id="gasket" x2=".2" y2="1"><stop stop-color="#030810"/><stop offset=".6" stop-color="#152932"/><stop offset="1" stop-color="#365965"/></linearGradient>
+  <linearGradient id="shine" x1=".18" y1="0" x2=".66" y2="1">
+    <stop stop-color="#9feaff"/><stop offset=".41" stop-color="#3e5966"/><stop offset="1" stop-color="#061018"/>
+  </linearGradient>
+  <linearGradient id="hub" x1=".13" y1="0" x2=".75" y2="1">
+    <stop stop-color="#364c59"/><stop offset=".4" stop-color="#182f3e"/><stop offset=".9" stop-color="#091622"/><stop offset="1" stop-color="#122838"/>
+  </linearGradient>
+  <radialGradient id="bolt" cx=".32" cy=".21" r=".9"><stop stop-color="#d7e4e8"/><stop offset=".2" stop-color="#8fa1a8"/><stop offset=".6" stop-color="#4e626e"/><stop offset="1" stop-color="#263947"/></radialGradient>
+  <radialGradient id="depth"><stop offset=".4" stop-color="#07121e" stop-opacity=".35"/><stop offset=".6" stop-color="#08101a" stop-opacity="0"/><stop offset=".93" stop-color="#73fff1" stop-opacity=".035"/><stop offset="1" stop-color="#010710" stop-opacity=".9"/></radialGradient>
+  <radialGradient id="aura"><stop offset=".46" stop-color="#158f8b" stop-opacity=".34"/><stop offset=".89" stop-color="#128796" stop-opacity=".04"/><stop offset="1" stop-color="#1aa1a5" stop-opacity="0"/></radialGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  <g id="fastener">
+    <circle r="11.5" fill="#0b1b25" stroke="url(#lip)" stroke-width="1.6"/>
+    <circle r="7.3" fill="url(#bolt)" stroke="#071a2c" stroke-width=".85"/>
+    <path fill="#0a1823" stroke="#71899a" stroke-width=".45" d="M-1.2-4.4H1.2V-1.2H4.4V1.2H1.2V4.4H-1.2V1.2H-4.4V-1.2H-1.2Z"/>
+  </g>
+  <g id="ticks"><path d="M340 39 V49" transform="rotate(0 340 269)" /><path d="M340 39 V44" transform="rotate(3 340 269)" /><path d="M340 39 V44" transform="rotate(6 340 269)" /><path d="M340 39 V44" transform="rotate(9 340 269)" /><path d="M340 39 V44" transform="rotate(12 340 269)" /></g>
+  <g id="sensor"><circle r="11" fill="#5af6d2" fill-opacity=".14"/><circle r="5" fill="#0b262c" stroke="#57ffdd" stroke-width="2.5"/></g>
+  <path id="frame" d="M185 92H224L244 100H436L456 92H495Q517 92 517 114V153L509 173V365L517 385V424Q517 446 495 446H456L436 438H244L224 446H185Q163 446 163 424V385L171 365V173L163 153V114Q163 92 185 92Z"/>
+</defs>
+<circle cx="340" cy="269" r="300" fill="url(#aura)"/>
+<g fill="none">
+  <path d="M340 17V522 M10 269 H670" stroke="#428698" stroke-opacity=".24" stroke-dasharray="5 8"/>
+  <circle cx="340" cy="269" r="250" stroke="#34505f" stroke-dasharray="2 6" opacity=".76"/>
+  <circle cx="340" cy="269" r="218" stroke="#234750"/>
+  <g stroke="#48727b" stroke-width="1.45"><use href="#ticks" transform="rotate(0 340 269)"/><use href="#ticks" transform="rotate(15 340 269)"/><use href="#ticks" transform="rotate(30 340 269)"/><use href="#ticks" transform="rotate(45 340 269)"/><use href="#ticks" transform="rotate(60 340 269)"/><use href="#ticks" transform="rotate(75 340 269)"/><use href="#ticks" transform="rotate(90 340 269)"/><use href="#ticks" transform="rotate(105 340 269)"/><use href="#ticks" transform="rotate(120 340 269)"/><use href="#ticks" transform="rotate(135 340 269)"/><use href="#ticks" transform="rotate(150 340 269)"/><use href="#ticks" transform="rotate(165 340 269)"/><use href="#ticks" transform="rotate(180 340 269)"/><use href="#ticks" transform="rotate(195 340 269)"/><use href="#ticks" transform="rotate(210 340 269)"/><use href="#ticks" transform="rotate(225 340 269)"/><use href="#ticks" transform="rotate(240 340 269)"/><use href="#ticks" transform="rotate(255 340 269)"/><use href="#ticks" transform="rotate(270 340 269)"/><use href="#ticks" transform="rotate(285 340 269)"/><use href="#ticks" transform="rotate(300 340 269)"/><use href="#ticks" transform="rotate(315 340 269)"/><use href="#ticks" transform="rotate(330 340 269)"/><use href="#ticks" transform="rotate(345 340 269)"/></g>
+  <circle cx="340" cy="269" r="218" stroke="#57e4cb" stroke-width="2" stroke-dasharray="217 473 63 169 9 16 8 11 7 397" transform="rotate(-109 340 269)"/>
+  <circle cx="340" cy="269" r="207" stroke="#215560" stroke-width="2" stroke-dasharray="1 8"/>
+  <path d="M96 269H126 M554 269H584 M340 23V48 M340 491V515" stroke="#70d8d0" stroke-width="1.3"/>
+</g>
+<use href="#frame" fill="#030b10" transform="translate(0 8)" stroke="#030e16" stroke-width="5"/>
+<use href="#frame" fill="#0f202c" transform="translate(0 4)" stroke="#315261" stroke-width="2"/>
+<use href="#frame" fill="url(#case)" stroke="url(#lip)" stroke-width="2"/>
+<path d="M177 141L198 146L216 123L212 103H221L242 112H437L458 103H467L463 123L482 146L503 141V154L497 173V364L503 384V396L482 392L463 415L467 435H458L437 426H242L221 435H212L216 415L198 392L177 396V384L183 364V173L177 154Z" fill="#0b1f2b" stroke="#5c7b85" stroke-opacity=".45" stroke-width="1.5"/>
+<use href="#fastener" transform="translate(187 116) rotate(14)"/><use href="#fastener" transform="translate(493 116) rotate(49)"/><use href="#fastener" transform="translate(187 422) rotate(84)"/><use href="#fastener" transform="translate(493 422) rotate(119)"/>
+<g transform="translate(340 269)">
+  <circle r="173" fill="url(#case)" stroke="url(#lip)" stroke-width="2"/>
+  <circle r="168" fill="url(#gasket)" stroke="#0c1922" stroke-width="2.5"/>
+  <circle r="164" fill="#040c14" stroke="#5c878a" stroke-width="1.1"/>
+  <g class="blades"><image href="assets/rotor.svg" x="-163" y="-163" width="326" height="326"/></g>
+  <circle r="164" fill="url(#depth)"/>
+  <circle r="59" fill="#050c12" stroke="#0b161f" stroke-width="2"/>
+  <circle r="55" fill="url(#hub)" stroke="url(#shine)" stroke-width="1.6"/>
+  <circle r="48" fill="none" stroke="#07566a" stroke-width="4"/>
+  <circle r="48" fill="none" stroke="#33eacc" stroke-width="3" filter="url(#glow)"/>
+  <circle r="48" fill="none" stroke="#45e8ce" stroke-width="1.3"/>
+  <circle r="40" fill="url(#hub)" stroke="#142e3a"/>
+  <path transform="translate(-22 -22) scale(1.83)" d="M11,9 C7,-1 19,-1 18,4 C18,7 15,8 14,10 M15,11 C25,7 25,19 20,18 C17,18 16,15 14,14 M13,15 C17,25 5,25 6,20 C6,17 9,16 10,14 M9,13 C-1,17 -1,5 4,6 C7,6 8,9 10,10 M9.5,12 A2.5,2.5 0 1 1 14.5,12 A2.5,2.5 0 1 1 9.5,12Z" stroke="#91f6e3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g stroke="#61cfbf" fill="none" stroke-width="1.3">
+  <path d="M224 181L143 100H30"/>
+  <path d="M426 200L505 121H644"/>
+  <path d="M393 383L471 461H628"/>
+</g>
+<use href="#sensor" x="224" y="181"/><use href="#sensor" x="426" y="200"/><use href="#sensor" x="393" y="383"/>
+<g class="readout">
+  <text x="29" y="48">风扇均速</text><text class="digits" x="27" y="85">6,420<tspan dx="7">RPM</tspan></text>
+  <text x="542" y="69">整机功耗</text><text class="digits" x="540" y="106">173<tspan dx="7">W</tspan></text>
+  <text x="542" y="409">进风温度</text><text class="digits" x="540" y="446">23<tspan dx="7">°C</tspan></text>
+</g>
+</svg>
+          <figcaption>模拟读数 <span class="motion-divider" aria-hidden="true">/</span> <button id="motion" type="button" hidden><svg class="icon " aria-hidden="true"><use href="#i-pause"/></svg><span>暂停动画</span></button></figcaption>
+        </figure>
+      </section>
+      <div class="wrap">
+        <ul class="highlights" aria-label="主要功能">
+          <li><svg class="icon " aria-hidden="true"><use href="#i-pulse"/></svg><div><h2>追踪功耗变化</h2><p>回看 24 小时内的趋势，导出近 7 天的采样记录。</p></div></li>
+          <li><svg class="icon " aria-hidden="true"><use href="#i-rack"/></svg><div><h2>多台设备一起看</h2><p>汇总在线主机的功耗，为每台设备单独管理采样。</p></div></li>
+          <li><svg class="icon " aria-hidden="true"><use href="#i-screen"/></svg><div><h2>一键打开控制台</h2><p>按 <kbd>Ctrl</kbd> + <kbd>K</kbd>，用已保存的账号自动登录虚拟控制台。</p></div></li>
+        </ul>
+      </div>
+    </div>
+    <section id="preview" class="gallery" aria-labelledby="preview-title">
+      <div class="wrap">
+        <div class="kicker">产品预览</div>
+        <h2 id="preview-title">从一条曲线，到整排服务器</h2>
+        <noscript><p class="plain-links"><a href="assets/monitor.png">实时监测</a>　<a href="assets/fans.png">风扇控制</a>　<a href="assets/power.png">功耗管理</a>　<a href="assets/devices.png">设备管理</a></p></noscript>
+        <div class="switches" role="tablist" aria-label="桌面软件截图">
+          <button role="tab" id="tab-monitor" aria-selected="true" tabindex="0" aria-controls="panel-monitor"><svg class="icon " aria-hidden="true"><use href="#i-pulse"/></svg>实时监测</button>
+          <button role="tab" id="tab-fans" aria-selected="false" tabindex="-1" aria-controls="panel-fans"><svg class="icon " aria-hidden="true"><use href="#i-fan"/></svg>风扇控制</button>
+          <button role="tab" id="tab-power" aria-selected="false" tabindex="-1" aria-controls="panel-power"><svg class="icon " aria-hidden="true"><use href="#i-power"/></svg>功耗管理</button>
+          <button role="tab" id="tab-devices" aria-selected="false" tabindex="-1" aria-controls="panel-devices"><svg class="icon " aria-hidden="true"><use href="#i-rack"/></svg>设备管理</button>
+        </div>
+        <div class="panel" id="panel-monitor" role="tabpanel" aria-labelledby="tab-monitor">
+          <p>对照功耗曲线、进出风温度和每个风扇的转速，定位变化发生的时刻。</p>
+          <button type="button" class="screen" aria-label="放大查看实时监测截图" aria-haspopup="dialog">
+            <img src="assets/monitor.png" width="1144" height="860" alt="实时监测页展示整机功耗、趋势图、温度和 16 组风扇读数" loading="lazy">
+            <span class="expand"><svg class="icon " aria-hidden="true"><use href="#i-zoom"/></svg></span>
+          </button>
+        </div>
+        <div class="panel" id="panel-fans" role="tabpanel" aria-labelledby="tab-fans" hidden>
+          <p>比较散热策略，预览 PWM 下限和额外提速。首次写入前，应用会备份原风扇设置。</p>
+          <button type="button" class="screen" aria-label="放大查看风扇控制截图" aria-haspopup="dialog">
+            <img src="assets/fans.png" width="1144" height="860" alt="风扇控制页展示散热策略、PWM 下限和额外提速选项" loading="lazy">
+            <span class="expand"><svg class="icon " aria-hidden="true"><use href="#i-zoom"/></svg></span>
+          </button>
+        </div>
+        <div class="panel" id="panel-power" role="tabpanel" aria-labelledby="tab-power" hidden>
+          <p>查看输入功率、近期均值和估算用电量，再判断是否需要调整 BIOS 能效模式。</p>
+          <button type="button" class="screen" aria-label="放大查看功耗管理截图" aria-haspopup="dialog">
+            <img src="assets/power.png" width="1144" height="860" alt="功耗管理页展示输入功率、采样电量、BIOS 能效模式和功率上限" loading="lazy">
+            <span class="expand"><svg class="icon " aria-hidden="true"><use href="#i-zoom"/></svg></span>
+          </button>
+        </div>
+        <div class="panel" id="panel-devices" role="tabpanel" aria-labelledby="tab-devices" hidden>
+          <p>按名称、地址或机型搜索设备。各台服务器独立采样，修改设置只影响选中的一台。</p>
+          <button type="button" class="screen" aria-label="放大查看设备管理截图" aria-haspopup="dialog">
+            <img src="assets/devices.png" width="1144" height="944" alt="设备管理页展示五台模拟设备以及各自的状态与控制台入口" loading="lazy">
+            <span class="expand"><svg class="icon " aria-hidden="true"><use href="#i-zoom"/></svg></span>
+          </button>
+        </div>
+        <p class="footnote">截图来自模拟设备<span>，点击图片可放大查看</span>。</p>
+      </div>
+    </section>
+    <section id="install" class="install" aria-labelledby="install-title">
+      <div class="wrap setup">
+        <div>
+          <div class="kicker">安装指南</div>
+          <h2 id="install-title">连接第一台服务器</h2>
+          <p>准备一台可访问 iDRAC 的 Windows 电脑。<br>无需在服务器操作系统中安装代理。</p>
+          <a class="btn primary" href="https://github.com/sukiyra/R640Control/releases/download/v3.1.0/R640Control-3.1.0-Setup-x64.exe" download><svg class="icon " aria-hidden="true"><use href="#i-windows"/></svg>下载 Windows 版<svg class="icon tail" aria-hidden="true"><use href="#i-download"/></svg></a>
+          <p class="versions"><a href="https://github.com/sukiyra/R640Control/releases">查看所有版本 <svg class="icon " aria-hidden="true"><use href="#i-external"/></svg></a></p>
+        </div>
+        <ol class="steps">
+          <li><h3>安装桌面应用</h3><p>使用 64 位 Windows 10 或 11 和 .NET Framework 4.8。退出旧版后，按中文向导完成安装。</p></li>
+          <li><h3>添加 iDRAC 设备</h3><p>打开「设备管理」，填写管理口的局域网 IPv4 地址和账号。通过可信渠道核对证书指纹后再保存。</p></li>
+          <li><h3>记录调节前的读数</h3><p>先查看温度、功耗和风扇转速。调整策略前核对目标设备，之后在相近负载下对比曲线。</p></li>
+        </ol>
+        <details class="verification">
+          <summary><span><svg class="icon " aria-hidden="true"><use href="#i-check"/></svg>校验安装包 <b>SHA-256</b></span><svg class="icon " aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <div class="verify-body">
+            <p>此版本未加 Windows 代码签名。在下载目录用 PowerShell 运行下方命令，并核对结果与<a href="https://github.com/sukiyra/R640Control/releases/download/v3.1.0/SHA256SUMS.txt">校验文件</a>是否一致。</p>
+            <code>Get-FileHash -Algorithm SHA256 .\R640Control-3.1.0-Setup-x64.exe</code>
+            <div class="digest"><code id="sha">c7f8784bcf439a04270d71573f01fe1b711ea4366656dcb5711865ed35444455</code><button id="copy" type="button" hidden><svg class="icon " aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">复制校验值</span></button></div>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="faq" class="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div><div class="kicker">使用帮助</div><h2 id="faq-title">常见问题</h2></div>
+        <div>
+          <details><summary>支持哪些 Dell 服务器？<svg class="icon " aria-hidden="true"><use href="#i-plus"/></svg></summary><p>已在 PowerEdge R640 和 iDRAC9 上验证。其他 PowerEdge 型号需提供兼容的 Redfish 接口。固件、权限或传感器不满足要求时，部分控制项会停用。</p></details>
+          <details><summary>能把风扇锁定到指定转速吗？<svg class="icon " aria-hidden="true"><use href="#i-plus"/></svg></summary><p>应用可调节散热策略、最低 PWM 和额外提速。iDRAC 会根据温度与硬件需求自动调速，因此无法锁定某个 RPM。评估降噪效果时，请在相近负载下对照转速和温度。</p></details>
+          <details><summary>更改能效模式会立即重启主机吗？<svg class="icon " aria-hidden="true"><use href="#i-plus"/></svg></summary><p>不会。BIOS 能效模式在下次启动或重启时应用。调整前请留意性能和延迟，尤其要核对整机功率上限的超限策略，部分设备可能在超限时关机。</p></details>
+          <details><summary>虚拟控制台可以自动登录吗？<svg class="icon " aria-hidden="true"><use href="#i-plus"/></svg></summary><p>可以按设备启用。内置窗口需要兼容的 iDRAC 固件和控制台授权、相应账号权限，以及 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft Edge WebView2 运行时</a>。服务器操作系统仍需单独登录。也可以选择浏览器手动登录。</p></details>
+          <details><summary>最小化以后还能继续监测吗？<svg class="icon " aria-hidden="true"><use href="#i-plus"/></svg></summary><p>可以。主窗口留在 Windows 任务栏，主机运行时约每 10 秒采样，关机时约每 30 秒采样，另计设备响应时间。点击任务栏图标即可恢复。关闭主窗口会停止监测。</p></details>
+          <details><summary>密码和历史记录保存在哪里？<svg class="icon " aria-hidden="true"><use href="#i-plus"/></svg></summary><p>记录保存在当前电脑的 <code>%LOCALAPPDATA%\R640Control</code>。密码由 Windows DPAPI 按当前用户保护，管理地址和用户名可读取。卸载应用会保留这个目录，请勿分享设备配置文件。</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap bottom">
+      <a class="brand" href="#top" aria-label="R640 Control 首页"><img src="assets/mark.svg" width="39" height="39" alt=""><span>R640 <b>Control</b></span></a>
+      <p>独立开发的 Windows 工具，与 Dell Technologies 无隶属关系。</p>
+      <a href="https://github.com/sukiyra/R640Control/issues">反馈问题 <svg class="icon " aria-hidden="true"><use href="#i-external"/></svg></a>
+      <a href="#top" class="top" aria-label="返回顶部"><svg class="icon " aria-hidden="true"><use href="#i-up"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="zoom" aria-label="放大查看软件截图">
+    <div class="zoom-bar"><span></span><button type="button" autofocus aria-label="关闭大图"><svg class="icon " aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="zoom-body"><img alt=""></div>
+  </dialog>
+</body>
+</html>

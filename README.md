@@ -2,7 +2,7 @@
 
 在 Windows 上查看 Dell PowerEdge 的整机功耗、风扇转速和温度，调整 iDRAC 支持的散热策略，或从设备列表直接打开虚拟控制台。
 
-**[下载 Windows x64 安装包](https://github.com/sukiyra/R640Control/releases/download/v3.1.0/R640Control-3.1.0-Setup-x64.exe)**　·　[版本说明](https://github.com/sukiyra/R640Control/releases/tag/v3.1.0)　·　[SHA-256 校验文件](https://github.com/sukiyra/R640Control/releases/download/v3.1.0/SHA256SUMS.txt)
+**[产品主页](https://sukiyra.github.io/R640Control/)**　·　**[下载 Windows x64 安装包](https://github.com/sukiyra/R640Control/releases/download/v3.1.0/R640Control-3.1.0-Setup-x64.exe)**　·　[版本说明](https://github.com/sukiyra/R640Control/releases/tag/v3.1.0)　·　[SHA-256 校验文件](https://github.com/sukiyra/R640Control/releases/download/v3.1.0/SHA256SUMS.txt)
 
 ![R640 Control 实时监测窗口，全部读数来自模拟设备](docs/assets/monitor.png)
 
